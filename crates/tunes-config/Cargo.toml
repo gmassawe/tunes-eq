@@ -1,0 +1,15 @@
+[package]
+name = "tunes-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tunes-common = { path = "../tunes-common" }
+tunes-dsp = { path = "../tunes-dsp" }
+
+[dev-dependencies]
+tempfile.workspace = true

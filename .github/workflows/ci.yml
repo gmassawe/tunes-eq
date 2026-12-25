@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-ubuntu-24-04:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ubuntu 24.04 audio and GTK4 build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config clang \
+            libpipewire-0.3-dev pipewire wireplumber \
+            libgtk-4-dev libadwaita-1-dev \
+            desktop-file-utils appstream
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy lint
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Unit, DSP, stress, and isolated PipeWire integration tests
+        run: cargo test --workspace --locked
+
+      - name: Release build and DSP benchmarks
+        run: |
+          cargo build --workspace --release --locked
+          cargo bench -p tunes-dsp --locked
+
+      - name: Validate desktop metadata and build .deb package
+        run: |
+          desktop-file-validate packaging/debian/io.github.tuneseq.desktop
+          appstreamcli validate --no-net packaging/debian/io.github.tuneseq.metainfo.xml
+          ./scripts/build-deb.sh --skip-build
+          (cd dist && sha256sum -c tunes-eq_*.deb.sha256)
+
+      - name: Test .deb install, reinstall, remove, and purge lifecycle
+        run: |
+          DEB_FILE="$(ls dist/tunes-eq_*.deb | head -n 1)"
+          sudo apt-get install -y "./${DEB_FILE}"
+          tuneseq --version
+          tuneseqd --version
+          sudo apt-get install -y --reinstall "./${DEB_FILE}"
+          sudo apt-get remove -y tunes-eq
+          sudo apt-get purge -y tunes-eq

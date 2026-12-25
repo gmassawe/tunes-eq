@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=tunesEQ
+GenericName=Music Equalizer
+Comment=Native PipeWire 12-band graphic and parametric music equalizer
+Exec=tuneseq
+Icon=io.github.tuneseq
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;GTK;
+Keywords=equalizer;eq;audio;pipewire;sound;music;bass;monitors;
+StartupNotify=true
+StartupWMClass=io.github.tuneseq
+SingleMainWindow=true

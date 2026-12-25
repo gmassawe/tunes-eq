@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tunes-common",
+    "crates/tunes-dsp",
+    "crates/tunes-config",
+    "crates/tunes-pipewire",
+    "crates/tuneseqd",
+    "crates/tuneseq",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["George Massawe"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/gmassawe/tunes-eq"
+rust-version = "1.82"
+
+[workspace.dependencies]
+clap = { version = "4.5", features = ["derive"] }
+gtk4 = { version = "0.9", features = ["v4_14"] }
+libadwaita = { version = "0.7", features = ["v1_5"] }
+libc = "0.2"
+pipewire = "0.8"
+rustfft = "6.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.14"
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

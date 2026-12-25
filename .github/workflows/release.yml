@@ -1,0 +1,51 @@
+name: Release Package Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag or version label to build artifacts for"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-release-deb:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ubuntu 24.04 build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config clang \
+            libpipewire-0.3-dev pipewire wireplumber \
+            libgtk-4-dev libadwaita-1-dev \
+            desktop-file-utils appstream
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify full test suite before packaging
+        run: cargo test --workspace --locked
+
+      - name: Build release binaries and .deb artifact
+        run: |
+          cargo build --workspace --release --locked
+          ./scripts/build-deb.sh --skip-build
+          (cd dist && sha256sum tunes-eq_*.deb > SHA256SUMS.txt)
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+
+      - name: Upload build artifacts for manual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: tunes-eq-ubuntu-24.04-deb
+          path: |
+            dist/*.deb
+            dist/*.sha256
+            dist/SHA256SUMS.txt
+          retention-days: 30

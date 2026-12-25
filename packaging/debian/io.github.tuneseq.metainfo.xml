@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tuneseq</id>
+  <name>tunesEQ</name>
+  <summary>Native Linux desktop music equalizer for PipeWire</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <launchable type="desktop-id">io.github.tuneseq.desktop</launchable>
+  <description>
+    <p>
+      tunesEQ is a lightweight, native Linux music equalizer built in Rust with
+      GTK4, Libadwaita, and a dedicated real-time PipeWire audio engine.
+    </p>
+    <p>
+      Features include a 12-band graphic equalizer, 32 built-in presets
+      including measurement-grounded speaker profiles for KRK Rokit, Yamaha HS,
+      Mackie Monitors, and Bose Speakers, an opt-in 32-band parametric mode with independent L/R
+      channel EQ, combined-response headroom estimation, an optional peak limiter,
+      a live spectrum analyzer, A/B comparison, device-specific preset autoloading,
+      and reversible background audio routing.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/gmassawe/tunes-eq</url>
+  <url type="bugtracker">https://github.com/gmassawe/tunes-eq/issues</url>
+  <developer id="io.github.gmassawe">
+    <name>George Massawe</name>
+  </developer>
+  <provides>
+    <binary>tuneseq</binary>
+    <binary>tuneseqd</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="0.1.0" date="2026-12-24">
+      <description>
+        <p>Initial release with PipeWire real-time DSP engine, 12-band graphic EQ, 32 presets, opt-in parametric mode, spectrum analyzer, and automatic recovery.</p>
+      </description>
+    </release>
+  </releases>
+</component>

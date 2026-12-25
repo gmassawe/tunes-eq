@@ -1,0 +1,43 @@
+/* tunesEQ Layer 1 + Layer 2 Semantic Tokens - Light Studio Silver */
+
+@define-color tuneseq_canvas #eef2f7;
+@define-color tuneseq_header #f8fafc;
+@define-color tuneseq_card #ffffff;
+@define-color tuneseq_card_inner #f4f7fb;
+@define-color tuneseq_raised #e6ecf5;
+@define-color tuneseq_border #cfd7e3;
+@define-color tuneseq_border_strong #aeb9cb;
+@define-color tuneseq_fg #14181f;
+@define-color tuneseq_muted #4a5568;
+
+@define-color tuneseq_primary #1c5ed6;
+@define-color tuneseq_primary_bright #164db3;
+@define-color tuneseq_on_primary #ffffff;
+
+/* Frequency-zone accents (WCAG AA verified on #ffffff) */
+@define-color tuneseq_zone_low #0369a1;
+@define-color tuneseq_zone_mid #b45309;
+@define-color tuneseq_zone_high #be123c;
+@define-color tuneseq_badge_eq #4f46e5;
+
+@define-color tuneseq_success #0e7a47;
+@define-color tuneseq_warning #b45309;
+@define-color tuneseq_error #c42424;
+
+/* Align Libadwaita surfaces (popovers, dialogs, preference groups, about) with Light Studio Silver */
+@define-color window_bg_color @tuneseq_canvas;
+@define-color window_fg_color @tuneseq_fg;
+@define-color view_bg_color @tuneseq_card_inner;
+@define-color view_fg_color @tuneseq_fg;
+@define-color headerbar_bg_color @tuneseq_header;
+@define-color headerbar_fg_color @tuneseq_fg;
+@define-color card_bg_color @tuneseq_card;
+@define-color card_fg_color @tuneseq_fg;
+@define-color dialog_bg_color @tuneseq_canvas;
+@define-color dialog_fg_color @tuneseq_fg;
+@define-color popover_bg_color @tuneseq_card;
+@define-color popover_fg_color @tuneseq_fg;
+@define-color accent_bg_color @tuneseq_primary;
+@define-color accent_fg_color @tuneseq_on_primary;
+@define-color accent_color @tuneseq_primary_bright;
+@define-color destructive_color @tuneseq_error;

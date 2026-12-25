@@ -1,0 +1,514 @@
+/* tunesEQ Component Stylesheet (Layer 3)
+ * Uses exclusively semantic @tuneseq_* and Libadwaita named tokens so
+ * Dark Studio Midnight, Light Studio Silver, and High Contrast adapt cleanly.
+ */
+
+window.tuneseq-window {
+  background-color: @tuneseq_canvas;
+  color: @tuneseq_fg;
+}
+
+headerbar.tuneseq-header {
+  background-color: @tuneseq_header;
+  border-bottom: 1px solid @tuneseq_border;
+  min-height: 48px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.numeric-readout {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Console Module Cards --- */
+
+.console-card {
+  background-color: @tuneseq_card;
+  border: 1px solid @tuneseq_border;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.console-subpanel {
+  background-color: @tuneseq_card_inner;
+  border: 1px solid alpha(@tuneseq_border, 0.85);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.module-title {
+  font-size: 1.0em;
+  font-weight: 700;
+  color: @tuneseq_fg;
+}
+
+.module-subtitle {
+  font-size: 0.82em;
+  color: @tuneseq_muted;
+}
+
+.module-badge {
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 7px;
+  padding: 0;
+}
+
+.badge-eq {
+  background-color: alpha(@tuneseq_badge_eq, 0.18);
+  color: @tuneseq_badge_eq;
+}
+
+.badge-presets {
+  background-color: alpha(@tuneseq_success, 0.18);
+  color: @tuneseq_success;
+}
+
+.badge-output {
+  background-color: alpha(@tuneseq_zone_high, 0.18);
+  color: @tuneseq_zone_high;
+}
+
+/* --- Header Pills & Segmented Mode Controls --- */
+
+.header-pill {
+  min-height: 32px;
+  background-color: @tuneseq_raised;
+  border: 1px solid @tuneseq_border;
+  border-radius: 8px;
+  padding: 0 11px;
+  font-size: 0.87em;
+  font-weight: 600;
+  color: @tuneseq_fg;
+}
+
+.header-pill:hover {
+  border-color: @tuneseq_border_strong;
+}
+
+.header-menu-btn {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  background-color: @tuneseq_raised;
+  border: 1px solid @tuneseq_border;
+  color: @tuneseq_fg;
+}
+
+.header-menu-btn:hover {
+  border-color: @tuneseq_border_strong;
+}
+
+/* Proportional top-left brand music icon acting as immediate EQ On (green) / Off (red) toggle */
+.brand-power-btn {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  background-color: alpha(@tuneseq_error, 0.16);
+  border: 1.5px solid alpha(@tuneseq_error, 0.80);
+  color: @tuneseq_error;
+}
+
+.brand-power-btn:hover {
+  background-color: alpha(@tuneseq_error, 0.24);
+  border-color: @tuneseq_error;
+}
+
+.brand-power-btn:checked {
+  background-color: alpha(@tuneseq_success, 0.16);
+  border: 1.5px solid alpha(@tuneseq_success, 0.85);
+  color: @tuneseq_success;
+}
+
+.brand-power-btn:checked:hover {
+  background-color: alpha(@tuneseq_success, 0.24);
+  border-color: @tuneseq_success;
+}
+
+switch.eq-power-switch {
+  margin-left: 4px;
+}
+
+.eq-bypassed {
+  opacity: 0.52;
+}
+
+.segmented-group {
+  background-color: @tuneseq_card_inner;
+  border: 1px solid @tuneseq_border;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.segmented-btn {
+  border-radius: 6px;
+  padding: 3px 10px;
+  min-height: 24px;
+  font-size: 0.83em;
+  font-weight: 600;
+  background-color: transparent;
+  border: none;
+  color: @tuneseq_muted;
+}
+
+.segmented-btn:checked {
+  background-color: @tuneseq_primary;
+  color: @tuneseq_on_primary;
+}
+
+.icon-tool-btn {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 3px 6px;
+  border-radius: 7px;
+  background-color: @tuneseq_card_inner;
+  border: 1px solid @tuneseq_border;
+  color: @tuneseq_fg;
+}
+
+.icon-tool-btn:hover {
+  border-color: @tuneseq_border_strong;
+}
+
+.icon-tool-btn:checked {
+  background-color: alpha(@tuneseq_primary, 0.20);
+  border-color: @tuneseq_primary;
+  color: @tuneseq_primary_bright;
+}
+
+/* --- 12-Band Studio Fader Console (Color-Coded Zones) --- */
+
+.eq-band-column {
+  padding: 2px 2px;
+  border-radius: 8px;
+}
+
+.eq-band-column.band-disabled {
+  opacity: 0.42;
+}
+
+.eq-db-axis-label {
+  font-size: 0.74em;
+  font-feature-settings: "tnum";
+  color: @tuneseq_muted;
+}
+
+.eq-freq-label {
+  font-size: 0.78em;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+}
+
+.eq-zone-low-text {
+  color: @tuneseq_zone_low;
+}
+
+.eq-zone-mid-text {
+  color: @tuneseq_zone_mid;
+}
+
+.eq-zone-high-text {
+  color: @tuneseq_zone_high;
+}
+
+.eq-gain-value {
+  font-size: 0.74em;
+  font-weight: 600;
+  font-feature-settings: "tnum";
+  color: @tuneseq_muted;
+}
+
+/* Vertical studio faders with crisp, non-clipping ring thumbs */
+scale.studio-fader {
+  padding: 6px 4px;
+  min-width: 26px;
+}
+
+scale.studio-fader trough {
+  min-width: 4px;
+  border-radius: 2px;
+  background-color: alpha(@tuneseq_border_strong, 0.75);
+}
+
+scale.studio-fader slider {
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 999px;
+  background-color: @tuneseq_card;
+  border: 3px solid @tuneseq_primary;
+  box-shadow: none;
+  transition: none;
+}
+
+scale.studio-fader.eq-zone-low highlight {
+  background-color: @tuneseq_zone_low;
+}
+
+scale.studio-fader.eq-zone-low slider {
+  border-color: @tuneseq_zone_low;
+}
+
+scale.studio-fader.eq-zone-mid highlight {
+  background-color: @tuneseq_zone_mid;
+}
+
+scale.studio-fader.eq-zone-mid slider {
+  border-color: @tuneseq_zone_mid;
+}
+
+scale.studio-fader.eq-zone-high highlight {
+  background-color: @tuneseq_zone_high;
+}
+
+scale.studio-fader.eq-zone-high slider {
+  border-color: @tuneseq_zone_high;
+}
+
+.band-dot-toggle {
+  min-width: 24px;
+  min-height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 0.68em;
+  font-weight: 700;
+  border: 1px solid @tuneseq_border;
+  background-color: transparent;
+  color: @tuneseq_muted;
+}
+
+.band-dot-toggle:checked {
+  background-color: alpha(@tuneseq_primary, 0.18);
+  border-color: alpha(@tuneseq_primary, 0.65);
+  color: @tuneseq_fg;
+}
+
+/* --- Quick Presets Sidebar Cards --- */
+
+.preset-sidebar-list {
+  background-color: transparent;
+  padding-right: 2px;
+}
+
+.preset-card-btn {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background-color: @tuneseq_card_inner;
+  border: 1px solid @tuneseq_border;
+  color: @tuneseq_fg;
+}
+
+.preset-card-btn:hover {
+  background-color: @tuneseq_raised;
+  border-color: @tuneseq_border_strong;
+}
+
+.preset-card-btn.preset-active {
+  background-color: alpha(@tuneseq_primary, 0.16);
+  border-color: @tuneseq_primary;
+}
+
+.preset-card-title {
+  font-size: 0.88em;
+  font-weight: 700;
+  color: @tuneseq_fg;
+}
+
+.preset-card-meta {
+  font-size: 0.75em;
+  color: @tuneseq_muted;
+}
+
+/* --- Feature Toggle Tiles (Auto Headroom / Peak Limiter) --- */
+
+.feature-tile {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background-color: @tuneseq_card_inner;
+  border: 1px solid @tuneseq_border;
+  color: @tuneseq_fg;
+}
+
+.feature-tile:hover {
+  border-color: @tuneseq_border_strong;
+}
+
+.feature-tile:checked {
+  background-color: alpha(@tuneseq_primary, 0.18);
+  border-color: @tuneseq_primary;
+}
+
+.feature-tile-title {
+  font-size: 0.82em;
+  font-weight: 700;
+}
+
+.feature-tile-sub {
+  font-size: 0.73em;
+  color: @tuneseq_muted;
+  font-feature-settings: "tnum";
+}
+
+/* --- Meters, Status Pills, Footer, and Target Speaker Dialog --- */
+
+.eq-footer {
+  min-height: 30px;
+  background-color: @tuneseq_header;
+  border-top: 1px solid @tuneseq_border;
+  padding: 5px 14px;
+}
+
+.status-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 700;
+}
+
+.status-processing {
+  background-color: alpha(@tuneseq_success, 0.18);
+  color: @tuneseq_success;
+}
+
+.status-bypassed {
+  background-color: alpha(@tuneseq_warning, 0.18);
+  color: @tuneseq_warning;
+}
+
+.status-error {
+  background-color: alpha(@tuneseq_error, 0.18);
+  color: @tuneseq_error;
+}
+
+.clipping-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.82em;
+  background-color: alpha(@tuneseq_error, 0.22);
+  color: @tuneseq_error;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  opacity: 1.0;
+}
+
+.clipping-badge.clip-hidden {
+  opacity: 0.0;
+}
+
+.compact-spin {
+  font-size: 0.82em;
+  font-feature-settings: "tnum";
+}
+
+.compact-spin > text {
+  min-width: 34px;
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+.compact-spin > button {
+  min-width: 20px;
+  min-height: 22px;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.config-modal-surface {
+  background-color: @tuneseq_card;
+  padding: 20px 24px;
+}
+
+.config-section-label {
+  font-size: 0.92em;
+  font-weight: 700;
+  color: @tuneseq_fg;
+}
+
+.status-ok-icon {
+  color: @tuneseq_success;
+}
+
+.status-warn-icon {
+  color: @tuneseq_warning;
+}
+
+.primary-cta {
+  background-color: @tuneseq_primary;
+  color: @tuneseq_on_primary;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 6px 18px;
+}
+
+/* --- Primary Application Menu Popover & Dialog Chrome --- */
+
+popover.tuneseq-menu > contents {
+  background-color: @tuneseq_card;
+  color: @tuneseq_fg;
+  border: 1px solid @tuneseq_border_strong;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+popover.tuneseq-menu > arrow {
+  background-color: @tuneseq_card;
+  border: 1px solid @tuneseq_border_strong;
+}
+
+.menu-item-btn {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 34px;
+  color: @tuneseq_fg;
+  font-size: 0.91em;
+  font-weight: 500;
+}
+
+.menu-item-btn:hover {
+  background-color: @tuneseq_raised;
+}
+
+.menu-item-btn:active {
+  background-color: alpha(@tuneseq_primary, 0.18);
+}
+
+.menu-item-destructive {
+  color: @tuneseq_error;
+}
+
+.menu-item-destructive:hover {
+  background-color: alpha(@tuneseq_error, 0.14);
+}
+
+.flat-danger-btn {
+  color: @tuneseq_error;
+}
+
+.flat-danger-btn:hover {
+  background-color: alpha(@tuneseq_error, 0.14);
+}
+
+.menu-shortcut-hint {
+  font-size: 0.78em;
+  color: @tuneseq_muted;
+  font-feature-settings: "tnum";
+}
+
+.menu-section-sep {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  background-color: @tuneseq_border;
+}
+
+button:focus-visible,
+scale:focus-visible,
+switch:focus-visible,
+spinbutton:focus-visible,
+dropdown:focus-visible {
+  outline: 2px solid @tuneseq_primary_bright;
+  outline-offset: 2px;
+}

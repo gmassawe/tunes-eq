@@ -1,0 +1,43 @@
+# Draft Flatpak manifest for tunesEQ (UNVERIFIED - see docs/installation.md).
+#
+# Status: Evaluated in Phase 9 after stabilizing the native Ubuntu 24.04 .deb package.
+# Not yet built or tested inside flatpak-builder. Do not distribute or claim Flatpak
+# compatibility until PipeWire node creation, WirePlumber metadata routing, and
+# XDG Background Portal integration are verified inside the sandbox.
+
+app-id: io.github.tuneseq
+runtime: org.gnome.Platform
+runtime-version: "46"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: tuneseq
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # PipeWire access for virtual sink and pw_filter node creation.
+  - --filesystem=xdg-run/pipewire-0
+  # Note: Reading/writing WirePlumber default.audio.sink and stream target.object
+  # metadata inside a Flatpak sandbox requires verifying portal/PipeWire permissions
+  # on Ubuntu 24.04 before claiming support.
+  - --talk-name=org.freedesktop.login1
+modules:
+  - name: tunes-eq
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/tunes-eq/cargo
+    build-commands:
+      - cargo build --workspace --release --offline
+      - install -Dm755 target/release/tuneseq /app/bin/tuneseq
+      - install -Dm755 target/release/tuneseqd /app/bin/tuneseqd
+      - install -Dm644 packaging/debian/io.github.tuneseq.desktop /app/share/applications/io.github.tuneseq.desktop
+      - install -Dm644 packaging/debian/io.github.tuneseq.metainfo.xml /app/share/metainfo/io.github.tuneseq.metainfo.xml
+      - install -Dm644 resources/icons/hicolor/scalable/apps/io.github.tuneseq.svg /app/share/icons/hicolor/scalable/apps/io.github.tuneseq.svg
+      - install -Dm644 resources/icons/hicolor/symbolic/apps/io.github.tuneseq-symbolic.svg /app/share/icons/hicolor/symbolic/apps/io.github.tuneseq-symbolic.svg
+    sources:
+      - type: dir
+        path: ../..
