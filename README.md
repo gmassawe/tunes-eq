@@ -36,10 +36,6 @@
 
 <img src="resources/screenshots/tuneseq-console.png" width="880" alt="tunesEQ 12-band equalizer on Ubuntu 24.04 LTS">
 
-<p>
-  <sub>tunesEQ running on Ubuntu 24.04 LTS (12-band graphic EQ, speaker presets, preamp dial, and LED spectrum analyzer).</sub>
-</p>
-
 </div>
 
 ---
