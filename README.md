@@ -54,11 +54,14 @@
 
 See [docs/installation.md](docs/installation.md) for checksum verification and systemd user service setup, and [docs/uninstallation.md](docs/uninstallation.md) for complete removal details.
 
-### Ubuntu 24.04 LTS (`.deb`)
+### Ubuntu 24.04 LTS (`.deb` - `amd64` and `arm64`)
 
 ```bash
-# install (preserves global PipeWire settings)
+# install on x86_64 (preserves global PipeWire settings)
 sudo apt install ./tunes-eq_0.1.0_amd64.deb
+
+# or on ARM64 (Ubuntu 24.04 arm64)
+sudo apt install ./tunes-eq_0.1.0_arm64.deb
 
 # optional: start background engine on login via systemd user unit
 systemctl --user daemon-reload

@@ -7,16 +7,29 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag or version label to build artifacts for"
+        description: "Release tag (e.g. v0.1.0)"
         required: true
         type: string
+      publish_release:
+        description: "Create or update the GitHub Release for this tag"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 jobs:
-  build-and-release-deb:
-    runs-on: ubuntu-24.04
+  build-deb:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,6 +60,8 @@ jobs:
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.arch }}
 
       - name: Verify formatting, clippy, and full test suite
         run: |
@@ -60,50 +75,91 @@ jobs:
           desktop-file-validate packaging/debian/io.github.tuneseq.desktop
           appstreamcli validate --no-net packaging/debian/io.github.tuneseq.metainfo.xml
           ./scripts/build-deb.sh --skip-build
-          (cd dist && sha256sum tunes-eq_*.deb > SHA256SUMS.txt)
-          (cd dist && sha256sum -c SHA256SUMS.txt)
+          (cd dist && sha256sum -c "tunes-eq_*_${{ matrix.arch }}.deb.sha256")
 
-      - name: Upload build artifacts
+      - name: Upload architecture artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tunes-eq-ubuntu-24.04-deb
+          name: tunes-eq-ubuntu-24.04-${{ matrix.arch }}-deb
           path: |
-            dist/*.deb
-            dist/*.sha256
-            dist/SHA256SUMS.txt
+            dist/tunes-eq_*_${{ matrix.arch }}.deb
+            dist/tunes-eq_*_${{ matrix.arch }}.deb.sha256
           retention-days: 30
 
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+  publish-release:
+    needs: build-deb
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download built .deb artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: tunes-eq-ubuntu-24.04-*-deb
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate combined SHA256SUMS.txt
+        run: |
+          cd release-assets
+          sha256sum tunes-eq_*.deb | sort > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload combined release bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tunes-eq-ubuntu-24.04-release-bundle
+          path: release-assets/*
+          retention-days: 30
+
+      - name: Create or update GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.tag }}
         run: |
-          DEB_FILE="$(ls dist/tunes-eq_*.deb | head -n 1)"
-          DEB_BASE="$(basename "$DEB_FILE")"
+          AMD64_DEB="$(basename "$(ls release-assets/tunes-eq_*_amd64.deb | head -n 1)")"
+          ARM64_DEB="$(basename "$(ls release-assets/tunes-eq_*_arm64.deb | head -n 1)")"
           NOTES_FILE="$(mktemp)"
-          cat > "$NOTES_FILE" <<EOF
-          ## tunesEQ ${GITHUB_REF_NAME} (Ubuntu 24.04 LTS)
+          cat > "$NOTES_FILE" <<'EOF'
+          ## tunesEQ __RELEASE_TAG__ (Ubuntu 24.04 LTS - amd64 & arm64)
 
           Native Linux desktop music equalizer for PipeWire built in Rust with GTK4 and Libadwaita.
 
-          > **Supported platform:** Tested on Ubuntu 24.04 LTS (PipeWire 1.0.5, WirePlumber 0.4.17, GTK4 4.14, Libadwaita 1.5).
+          > **Supported platform:** Tested on Ubuntu 24.04 LTS (PipeWire 1.0.5, WirePlumber 0.4.17, GTK4 4.14, Libadwaita 1.5). ARM64 packages are natively compiled and tested on Ubuntu 24.04 ARM64 CI runners (live physical ARM audio hardware playback not yet tested).
 
           ### Install on Ubuntu 24.04 LTS
-          \`\`\`bash
-          sha256sum -c SHA256SUMS.txt
-          sudo apt install ./${DEB_BASE}
-          \`\`\`
+
+          **x86_64 (`amd64`):**
+          ```bash
+          sha256sum -c --ignore-missing SHA256SUMS.txt
+          sudo apt install ./__AMD64_DEB__
+          ```
+
+          **ARM64 (`arm64` / `aarch64`):**
+          ```bash
+          sha256sum -c --ignore-missing SHA256SUMS.txt
+          sudo apt install ./__ARM64_DEB__
+          ```
 
           ### Uninstall
-          \`\`\`bash
+          ```bash
           sudo apt remove tunes-eq
-          \`\`\`
+          ```
           EOF
+          sed -i \
+            -e "s|__RELEASE_TAG__|${RELEASE_TAG}|g" \
+            -e "s|__AMD64_DEB__|${AMD64_DEB}|g" \
+            -e "s|__ARM64_DEB__|${ARM64_DEB}|g" \
+            "$NOTES_FILE"
 
-          gh release create "$GITHUB_REF_NAME" \
-            "$DEB_FILE" \
-            "${DEB_FILE}.sha256" \
-            dist/SHA256SUMS.txt \
-            --title "tunesEQ ${GITHUB_REF_NAME}" \
-            --notes-file "$NOTES_FILE" \
-            --verify-tag
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" release-assets/* --clobber
+            gh release edit "$RELEASE_TAG" \
+              --title "tunesEQ ${RELEASE_TAG}" \
+              --notes-file "$NOTES_FILE"
+          else
+            gh release create "$RELEASE_TAG" release-assets/* \
+              --title "tunesEQ ${RELEASE_TAG}" \
+              --notes-file "$NOTES_FILE" \
+              --verify-tag
+          fi
