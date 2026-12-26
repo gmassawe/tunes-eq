@@ -118,40 +118,17 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.tag }}
         run: |
-          AMD64_DEB="$(basename "$(ls release-assets/tunes-eq_*_amd64.deb | head -n 1)")"
-          ARM64_DEB="$(basename "$(ls release-assets/tunes-eq_*_arm64.deb | head -n 1)")"
           NOTES_FILE="$(mktemp)"
           cat > "$NOTES_FILE" <<'EOF'
-          ## tunesEQ __RELEASE_TAG__ (Ubuntu 24.04 LTS - amd64 & arm64)
+          ## tunesEQ __RELEASE_TAG__
 
-          Native Linux desktop music equalizer for PipeWire built in Rust with GTK4 and Libadwaita.
+          Ubuntu 24.04 LTS packages (`amd64` and `arm64`).
 
-          > **Supported platform:** Tested on Ubuntu 24.04 LTS (PipeWire 1.0.5, WirePlumber 0.4.17, GTK4 4.14, Libadwaita 1.5). ARM64 packages are natively compiled and tested on Ubuntu 24.04 ARM64 CI runners (live physical ARM audio hardware playback not yet tested).
-
-          ### Install on Ubuntu 24.04 LTS
-
-          **x86_64 (`amd64`):**
-          ```bash
-          sha256sum -c --ignore-missing SHA256SUMS.txt
-          sudo apt install ./__AMD64_DEB__
-          ```
-
-          **ARM64 (`arm64` / `aarch64`):**
-          ```bash
-          sha256sum -c --ignore-missing SHA256SUMS.txt
-          sudo apt install ./__ARM64_DEB__
-          ```
-
-          ### Uninstall
-          ```bash
-          sudo apt remove tunes-eq
-          ```
+          - Tested on Ubuntu 24.04 LTS (PipeWire 1.0.5, WirePlumber 0.4.17, GTK4 4.14, Libadwaita 1.5).
+          - ARM64 packages are built and tested on Ubuntu 24.04 ARM64 CI runners (physical ARM audio hardware not yet tested).
+          - Verify downloads with `SHA256SUMS.txt`. See `docs/installation.md` for install instructions.
           EOF
-          sed -i \
-            -e "s|__RELEASE_TAG__|${RELEASE_TAG}|g" \
-            -e "s|__AMD64_DEB__|${AMD64_DEB}|g" \
-            -e "s|__ARM64_DEB__|${ARM64_DEB}|g" \
-            "$NOTES_FILE"
+          sed -i "s|__RELEASE_TAG__|${RELEASE_TAG}|g" "$NOTES_FILE"
 
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" release-assets/* --clobber

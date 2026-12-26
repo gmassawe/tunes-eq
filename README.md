@@ -44,7 +44,6 @@
 * **EQ-matched LED spectrum analyzer and Cairo PPM meters** - Non-real-time `rustfft` analyzer matched 1-to-1 to active EQ bands (12 columns in Graphic mode, dynamically adapting in Parametric mode, with peak hold, input/output toggle, and 30/60 FPS) paired with 60 FPS Cairo stereo PPM meters and a zero-reflow clip indicator; automatically pauses when the window is hidden or closed.
 * **Native Linux desktop ergonomics** - Light Studio Silver and Dark Studio Midnight themes (System/Light/Dark in `Settings`, `Ctrl+,`), proportional green/red music-icon EQ On/Off toggle (`Ctrl+B`), reversible client-owned virtual sink (`tunes_eq_sink`), exponential-backoff PipeWire auto-reconnect, `login1` suspend/resume recovery, device-specific preset autoloading, A/B comparison, and Equalizer APO / AutoEQ / JSON preset import.
 * **Measured low resource footprint** - Release measurements on Ubuntu 24.04 (`PipeWire 1.0.5`): `8.78 MB` daemon RSS, `0.0%` idle daemon CPU, `0.56%` RT budget for 12-band EQ (`48 kHz`, 256 frames), and single-packet live telemetry IPC with adaptive idle backoff.
-* **Privacy-first local operation** - Zero network calls, zero default telemetry, zero audio samples logged, and sanitized diagnostic report export (`--diagnostics`).
 
 ---
 
