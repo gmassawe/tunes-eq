@@ -62,7 +62,7 @@ jobs:
           desktop-file-validate packaging/debian/io.github.tuneseq.desktop
           appstreamcli validate --no-net packaging/debian/io.github.tuneseq.metainfo.xml
           ./scripts/build-deb.sh --skip-build
-          (cd dist && sha256sum -c "tunes-eq_*_${{ matrix.arch }}.deb.sha256")
+          (cd dist && sha256sum -c tunes-eq_*_${{ matrix.arch }}.deb.sha256)
 
       - name: Test .deb install, reinstall, remove, and purge lifecycle
         run: |
