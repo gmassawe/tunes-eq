@@ -28,7 +28,21 @@ When `tuneseqd` exits, it clears any temporary playback stream routing overrides
 
 ---
 
-## 2. Remove the `.deb` Package (Preserves User Settings and Presets)
+## 2. Remove the Snap Package (if installed via Snap Store)
+
+```bash
+sudo snap remove tuneseq
+```
+
+To remove the snap without keeping an automatic Snap snapshot of its per-snap data:
+
+```bash
+sudo snap remove --purge tuneseq
+```
+
+---
+
+## 3. Remove the `.deb` Package (Preserves User Settings and Presets)
 
 ```bash
 sudo apt remove tunes-eq
@@ -44,11 +58,11 @@ sudo apt purge tunes-eq
 
 ---
 
-## 3. Optional: Explicitly Delete User Configuration, Presets, and Logs
+## 4. Optional: Explicitly Delete User Configuration, Presets, and Logs
 
 User settings, custom presets, logs, and cache files are preserved by default so reinstalling or upgrading never loses your custom EQ profiles.
 
-Only if you want to permanently remove all personal `tunesEQ` user data, run:
+Only if you want to permanently remove all personal `tunesEQ` user data from a `.deb` installation, run:
 
 ```bash
 rm -rf \
@@ -61,7 +75,7 @@ rm -rf \
 
 ---
 
-## 4. Verify Clean System State
+## 5. Verify Clean System State
 
 Confirm no orphaned processes or virtual devices remain:
 

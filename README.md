@@ -9,6 +9,9 @@
 </p>
 
 <p>
+  <a href="https://snapcraft.io/tuneseq">
+    <img src="https://snapcraft.io/tuneseq/badge.svg" alt="tuneseq on Snap Store">
+  </a>
   <a href=".github/workflows/ci.yml">
     <img src="https://img.shields.io/badge/tested%20on-Ubuntu%2024.04%20LTS-blue" alt="Tested on Ubuntu 24.04 LTS">
   </a>
@@ -21,6 +24,8 @@
 </p>
 
 <p>
+  <a href="https://snapcraft.io/tuneseq">Snap Store</a>
+  &middot;
   <a href="docs/installation.md">Installation</a>
   &middot;
   <a href="docs/configuration.md">Configuration</a>
@@ -56,6 +61,30 @@
 > **Supported platform:** `tunesEQ` currently targets **Ubuntu** only and has only been tested on **Ubuntu 24.04 LTS** (PipeWire `1.0.5`, WirePlumber `0.4.17`, GTK4 `4.14`, Libadwaita `1.5`). Other Linux distributions are currently untested and unsupported.
 
 See [docs/installation.md](docs/installation.md) for checksum verification and systemd user service setup, and [docs/uninstallation.md](docs/uninstallation.md) for complete removal details.
+
+### Snap Store (Ubuntu 24.04 LTS - `amd64` and `arm64`)
+
+<p>
+  <a href="https://snapcraft.io/tuneseq">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://snapcraft.io/en/dark/install.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://snapcraft.io/en/light/install.svg">
+      <img alt="Get it from the Snap Store" src="https://snapcraft.io/en/dark/install.svg">
+    </picture>
+  </a>
+</p>
+
+```bash
+# install from the Snap Store (currently published on the edge channel)
+sudo snap install tuneseq --edge
+
+# connect PipeWire and audio interfaces if not auto-connected
+sudo snap connect tuneseq:audio-record
+sudo snap connect tuneseq:pipewire
+
+# uninstall
+sudo snap remove tuneseq
+```
 
 ### Ubuntu 24.04 LTS (`.deb` - `amd64` and `arm64`)
 
