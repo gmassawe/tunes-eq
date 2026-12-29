@@ -128,10 +128,6 @@ headerbar.tuneseq-header {
   border-color: @tuneseq_success;
 }
 
-switch.eq-power-switch {
-  margin-left: 4px;
-}
-
 .eq-bypassed {
   opacity: 0.52;
 }

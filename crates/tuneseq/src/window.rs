@@ -28,7 +28,7 @@ use gtk4::prelude::*;
 use gtk4::{
     Adjustment, Align, Box as GtkBox, Button, DropDown, Entry, GestureClick, Image, Label, ListBox,
     Orientation, Popover, Scale, ScrolledWindow, SearchEntry, Separator, SpinButton, Stack,
-    StringList, Switch, ToggleButton, Viewport,
+    StringList, ToggleButton, Viewport,
 };
 use libadwaita as adw;
 use libadwaita::prelude::*;
@@ -142,7 +142,6 @@ struct SharedUi {
     spectrum_area: gtk4::DrawingArea,
     suppress_signals: Rc<Cell<bool>>,
     master_power_btn: ToggleButton,
-    eq_enable_switch: Switch,
     eq_console_body: Stack,
     header_output_label: Label,
     preamp_dial: PreampDial,
@@ -210,13 +209,32 @@ impl SharedUi {
         } else {
             self.eq_console_body.add_css_class("eq-bypassed");
         }
-        if self.eq_enable_switch.is_active() != eq_active {
-            self.eq_enable_switch.set_active(eq_active);
-        }
         self.preamp_dial.set_bypassed(!eq_active);
     }
 
     fn set_eq_enabled(&self, eq_active: bool) {
+        if self.latest_status.borrow().is_none() {
+            if eq_active {
+                if let Err(err) = self.client.try_spawn_daemon(&self.paths.runtime_dir, false) {
+                    self.suppress_signals.set(true);
+                    self.sync_power_indicators(false);
+                    self.master_power_btn.set_tooltip_text(Some(
+                        "Engine Offline - click to start tuneseqd and enable equalizer",
+                    ));
+                    self.suppress_signals.set(false);
+                    self.show_toast(&format!("Engine offline: {err}"));
+                    return;
+                }
+            } else {
+                self.suppress_signals.set(true);
+                self.sync_power_indicators(false);
+                self.master_power_btn.set_tooltip_text(Some(
+                    "Engine Offline - click to start tuneseqd and enable equalizer",
+                ));
+                self.suppress_signals.set(false);
+                return;
+            }
+        }
         self.suppress_signals.set(true);
         self.sync_power_indicators(eq_active);
         self.suppress_signals.set(false);
@@ -646,6 +664,13 @@ impl SharedUi {
                 status.recommended_headroom_db,
             );
             self.update_undo_buttons();
+        } else if prev
+            .as_ref()
+            .is_none_or(|p| p.eq.bypass != status.eq.bypass)
+        {
+            self.suppress_signals.set(true);
+            self.sync_power_indicators(!status.eq.bypass);
+            self.suppress_signals.set(false);
         }
     }
 
@@ -689,6 +714,12 @@ impl SharedUi {
         self.output_device_label
             .set_text("tuneseqd not running - click Target Output to reconnect");
         self.header_output_label.set_text("Engine Offline");
+        self.suppress_signals.set(true);
+        self.sync_power_indicators(false);
+        self.master_power_btn.set_tooltip_text(Some(
+            "Engine Offline - click to start tuneseqd and enable equalizer",
+        ));
+        self.suppress_signals.set(false);
     }
 
     fn refresh_presets_ui(&self, presets: Vec<PresetMeta>) {
@@ -1359,10 +1390,10 @@ fn build_main_window(
     let brand_box = GtkBox::new(Orientation::Horizontal, 9);
     brand_box.set_valign(Align::Center);
     let master_power_btn = ToggleButton::builder()
-        .active(true)
+        .active(false)
         .valign(Align::Center)
         .css_classes(["brand-power-btn"])
-        .tooltip_text("Equalizer On - click to turn Off (Ctrl+B, 10 ms click-free crossfade)")
+        .tooltip_text("Engine Offline - click to start tuneseqd and enable equalizer")
         .build();
     let power_music_icon = Image::from_icon_name("multimedia-volume-control-symbolic");
     power_music_icon.set_pixel_size(16);
@@ -1533,16 +1564,6 @@ fn build_main_window(
         .build();
     reset_button.update_property(&[gtk4::accessible::Property::Label("Reset equalizer to flat")]);
 
-    let eq_enable_switch = Switch::builder()
-        .active(true)
-        .valign(Align::Center)
-        .tooltip_text("Turn equalizer On or Off immediately (Ctrl+B)")
-        .css_classes(["eq-power-switch"])
-        .build();
-    eq_enable_switch.update_property(&[gtk4::accessible::Property::Label(
-        "Equalizer power switch on or off",
-    )]);
-
     eq_card_hdr.append(&eq_badge);
     eq_card_hdr.append(&eq_title);
     eq_card_hdr.append(&eq_hdr_spacer);
@@ -1551,7 +1572,6 @@ fn build_main_window(
     eq_card_hdr.append(&redo_button);
     eq_card_hdr.append(&ab_button);
     eq_card_hdr.append(&reset_button);
-    eq_card_hdr.append(&eq_enable_switch);
     eq_card.append(&eq_card_hdr);
 
     // 3-Zone EQ Curve subpanel
@@ -1560,7 +1580,7 @@ fn build_main_window(
     curve_wrap.append(&curve_area);
     eq_card.append(&curve_wrap);
 
-    // Dynamic 12 / 16 / 32-Band Graphic Fader Console (left dB axis + zone-colored ring faders)
+    // 12-Band Graphic Fader Console (left dB axis + zone-colored ring faders)
     let graphic_console = GtkBox::new(Orientation::Horizontal, 4);
     graphic_console.add_css_class("console-subpanel");
     graphic_console.set_hexpand(true);
@@ -2069,7 +2089,6 @@ fn build_main_window(
         spectrum_area,
         suppress_signals,
         master_power_btn,
-        eq_enable_switch,
         eq_console_body: eq_mode_stack.clone(),
         header_output_label,
         preamp_dial,
@@ -2378,7 +2397,7 @@ fn wire_interactions(
         });
     }
 
-    // Master EQ On/Off pill button (HeaderBar) & Multi-Band EQ Switch (synced)
+    // Master EQ On/Off music-icon button (HeaderBar)
     {
         let ui_c = ui.clone();
         ui.master_power_btn.connect_toggled(move |btn| {
@@ -2386,15 +2405,6 @@ fn wire_interactions(
                 return;
             }
             ui_c.set_eq_enabled(btn.is_active());
-        });
-    }
-    {
-        let ui_c = ui.clone();
-        ui.eq_enable_switch.connect_state_set(move |_, active| {
-            if !ui_c.suppress_signals.get() {
-                ui_c.set_eq_enabled(active);
-            }
-            glib::Propagation::Proceed
         });
     }
 
