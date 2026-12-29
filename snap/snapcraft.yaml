@@ -69,11 +69,21 @@ parts:
       - pipewire-bin
       - libglib2.0-bin
     override-build: |
-      # Unset LD_LIBRARY_PATH inherited from gnome-46-2404-sdk so classic snaps
-      # (rustup) and core24 tools (cargo/rustc/clang) resolve their own matching
-      # libc/libssl via RUNPATH and /etc/ld.so.cache. GTK4/Libadwaita link paths
-      # are still resolved cleanly via PKG_CONFIG_PATH.
+      # Convert gnome-46-2404-sdk's LD_LIBRARY_PATH entries into link-time
+      # -Wl,-rpath-link flags so ld resolves transitive GTK4/Libadwaita/Cairo
+      # shared libraries on both amd64 and arm64, then unset LD_LIBRARY_PATH so
+      # classic snaps (rustup) and cargo/rustc never load mismatched libc/libssl.
+      LINK_FLAGS=""
+      OLD_IFS="${IFS}"
+      IFS=':'
+      for dir in ${LD_LIBRARY_PATH:-}; do
+        if [ -n "$dir" ]; then
+          LINK_FLAGS="${LINK_FLAGS} -C link-arg=-Wl,-rpath-link=${dir}"
+        fi
+      done
+      IFS="${OLD_IFS}"
       unset LD_LIBRARY_PATH
+      export RUSTFLAGS="${RUSTFLAGS:-}${LINK_FLAGS}"
 
       VERSION="$(awk -F'"' '/^version = / { print $2; exit }' Cargo.toml)"
       craftctl set version="$VERSION"
