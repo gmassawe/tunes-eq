@@ -75,8 +75,8 @@ See [docs/installation.md](docs/installation.md) for checksum verification and s
 </p>
 
 ```bash
-# install from the Snap Store (currently published on the edge channel)
-sudo snap install tuneseq --edge
+# install from the Snap Store
+sudo snap install tuneseq
 
 # connect PipeWire and audio interfaces if not auto-connected
 sudo snap connect tuneseq:audio-record

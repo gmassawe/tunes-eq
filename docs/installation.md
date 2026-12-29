@@ -18,8 +18,7 @@
 ### Step 1: Install the Snap
 
 ```bash
-# currently published on the edge channel
-sudo snap install tuneseq --edge
+sudo snap install tuneseq
 ```
 
 ### Step 2: Connect Audio and PipeWire Interfaces (if needed)
