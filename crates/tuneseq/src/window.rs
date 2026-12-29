@@ -1134,6 +1134,18 @@ impl SharedUi {
     }
 }
 
+fn gui_application_flags(screenshot_mode: bool, in_snap: bool) -> gio::ApplicationFlags {
+    // Under Snap strict confinement, requesting the well-known session D-Bus
+    // name `io.github.tuneseq` is denied by AppArmor unless a store-approved
+    // `dbus` slot declaration is granted. Use NON_UNIQUE inside Snap so GTK
+    // skips D-Bus name ownership while keeping APP_ID for icon/window matching.
+    if screenshot_mode || in_snap {
+        gio::ApplicationFlags::NON_UNIQUE
+    } else {
+        gio::ApplicationFlags::FLAGS_NONE
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn run_gui(
     client: IpcClient,
@@ -1146,11 +1158,10 @@ pub fn run_gui(
     initial_advanced: bool,
     screenshot_path: Option<PathBuf>,
 ) -> glib::ExitCode {
-    let app_flags = if screenshot_path.is_some() {
-        gio::ApplicationFlags::NON_UNIQUE
-    } else {
-        gio::ApplicationFlags::FLAGS_NONE
-    };
+    let app_flags = gui_application_flags(
+        screenshot_path.is_some(),
+        std::env::var_os("SNAP").is_some(),
+    );
     let app = adw::Application::builder()
         .application_id(tunes_common::constants::APP_ID)
         .flags(app_flags)
@@ -3078,4 +3089,29 @@ fn capture_window_png(
         .map_err(|e| format!("save_to_png failed: {e}"))?;
     renderer.unrealize();
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gui_application_flags_uses_non_unique_in_snap_and_screenshot_mode() {
+        assert_eq!(
+            gui_application_flags(false, false),
+            gio::ApplicationFlags::FLAGS_NONE
+        );
+        assert_eq!(
+            gui_application_flags(false, true),
+            gio::ApplicationFlags::NON_UNIQUE
+        );
+        assert_eq!(
+            gui_application_flags(true, false),
+            gio::ApplicationFlags::NON_UNIQUE
+        );
+        assert_eq!(
+            gui_application_flags(true, true),
+            gio::ApplicationFlags::NON_UNIQUE
+        );
+    }
 }
