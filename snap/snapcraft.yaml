@@ -69,6 +69,12 @@ parts:
       - pipewire-bin
       - libglib2.0-bin
     override-build: |
+      # Ensure core24's libc.so.6 takes precedence over gnome-46-2404-sdk's older
+      # libc.so.6 in LD_LIBRARY_PATH (prevents GLIBC_PRIVATE symbol errors when
+      # invoking rustup/cargo/clang inside the core24 build container).
+      ARCH_TRIPLET="${CRAFT_ARCH_TRIPLET_BUILD_FOR:-$(dpkg-architecture -qDEB_HOST_MULTIARCH)}"
+      export LD_LIBRARY_PATH="/lib/${ARCH_TRIPLET}:/usr/lib/${ARCH_TRIPLET}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+
       VERSION="$(awk -F'"' '/^version = / { print $2; exit }' Cargo.toml)"
       craftctl set version="$VERSION"
 
