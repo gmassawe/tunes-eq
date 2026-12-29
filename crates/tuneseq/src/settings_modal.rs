@@ -20,8 +20,10 @@ use crate::cli::CliTheme;
 use crate::ipc_client::IpcClient;
 
 pub const DEVELOPER_NAME: &str = "George Massawe";
+pub const WEBSITE_URL: &str = "https://tuneseq.app";
 pub const REPO_URL: &str = "https://github.com/gmassawe/tunes-eq";
 pub const ISSUES_URL: &str = "https://github.com/gmassawe/tunes-eq/issues";
+pub const SNAP_STORE_URL: &str = "https://snapcraft.io/tuneseq";
 
 #[derive(Clone)]
 pub struct SettingsBindings {
@@ -255,16 +257,16 @@ pub fn present_about_dialog(
         .developers(vec![DEVELOPER_NAME.to_string()])
         .designers(vec![DEVELOPER_NAME.to_string()])
         .copyright("Copyright (C) 2026 George Massawe")
-        .website(REPO_URL)
+        .website(WEBSITE_URL)
         .issue_url(ISSUES_URL)
         .license_type(gtk4::License::Gpl30)
-        .comments("Native Linux PipeWire music equalizer built in Rust with GTK4 and Libadwaita.")
+        .comments("Native Linux desktop music equalizer.")
         .debug_info(&debug_info)
         .debug_info_filename("tuneseq-system-info.txt")
         .build();
 
     about.add_link("GitHub Repository", REPO_URL);
-    about.add_link("Report an Issue", ISSUES_URL);
+    about.add_link("Snap Store", SNAP_STORE_URL);
     about.add_legal_section(
         "Third-Party Trademarks",
         None,
@@ -278,22 +280,29 @@ pub fn present_about_dialog(
 }
 
 fn build_about_debug_info(status: Option<&EngineStatus>) -> String {
+    let gtk_ver = format!(
+        "{}.{}.{}",
+        gtk4::major_version(),
+        gtk4::minor_version(),
+        gtk4::micro_version()
+    );
+    let adw_ver = format!(
+        "{}.{}.{}",
+        adw::major_version(),
+        adw::minor_version(),
+        adw::micro_version()
+    );
+    format_about_debug_info(status, &gtk_ver, &adw_ver)
+}
+
+fn format_about_debug_info(status: Option<&EngineStatus>, gtk_ver: &str, adw_ver: &str) -> String {
     let mut lines = vec![
         format!("Application: {} {}", APP_NAME, env!("CARGO_PKG_VERSION")),
         format!("Author: {}", DEVELOPER_NAME),
+        format!("Website: {}", WEBSITE_URL),
         format!("Repository: {}", REPO_URL),
-        format!(
-            "GTK Runtime: {}.{}.{}",
-            gtk4::major_version(),
-            gtk4::minor_version(),
-            gtk4::micro_version()
-        ),
-        format!(
-            "Libadwaita Runtime: {}.{}.{}",
-            adw::major_version(),
-            adw::minor_version(),
-            adw::micro_version()
-        ),
+        format!("GTK Runtime: {}", gtk_ver),
+        format!("Libadwaita Runtime: {}", adw_ver),
     ];
 
     if let Some(st) = status {
@@ -320,4 +329,27 @@ fn build_about_debug_info(status: Option<&EngineStatus>) -> String {
     }
 
     lines.join("\n")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn about_links_point_to_official_website_and_channels() {
+        assert_eq!(WEBSITE_URL, "https://tuneseq.app");
+        assert_eq!(REPO_URL, "https://github.com/gmassawe/tunes-eq");
+        assert_eq!(ISSUES_URL, "https://github.com/gmassawe/tunes-eq/issues");
+        assert_eq!(SNAP_STORE_URL, "https://snapcraft.io/tuneseq");
+    }
+
+    #[test]
+    fn about_debug_info_includes_website_and_offline_status() {
+        let info = format_about_debug_info(None, "4.14.5", "1.5.0");
+        assert!(info.contains("Website: https://tuneseq.app"));
+        assert!(info.contains("Repository: https://github.com/gmassawe/tunes-eq"));
+        assert!(info.contains("GTK Runtime: 4.14.5"));
+        assert!(info.contains("Libadwaita Runtime: 1.5.0"));
+        assert!(info.contains("Engine State: Offline"));
+    }
 }

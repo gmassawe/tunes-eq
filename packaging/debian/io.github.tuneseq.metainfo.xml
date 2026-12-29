@@ -20,7 +20,8 @@
       background audio routing.
     </p>
   </description>
-  <url type="homepage">https://github.com/gmassawe/tunes-eq</url>
+  <url type="homepage">https://tuneseq.app</url>
+  <url type="vcs-browser">https://github.com/gmassawe/tunes-eq</url>
   <url type="bugtracker">https://github.com/gmassawe/tunes-eq/issues</url>
   <developer id="io.github.gmassawe">
     <name>George Massawe</name>

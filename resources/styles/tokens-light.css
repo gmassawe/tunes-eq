@@ -5,6 +5,10 @@
 @define-color tuneseq_card #ffffff;
 @define-color tuneseq_card_inner #f4f7fb;
 @define-color tuneseq_raised #e6ecf5;
+@define-color tuneseq_dialog_bg #eef2f7;
+@define-color tuneseq_list_row_bg #ffffff;
+@define-color tuneseq_list_row_hover #f4f7fb;
+@define-color tuneseq_scrim rgba(15, 23, 42, 0.36);
 @define-color tuneseq_border #cfd7e3;
 @define-color tuneseq_border_strong #aeb9cb;
 @define-color tuneseq_fg #14181f;

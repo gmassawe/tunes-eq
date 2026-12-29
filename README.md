@@ -24,6 +24,8 @@
 </p>
 
 <p>
+  <a href="https://tuneseq.app">Website</a>
+  &middot;
   <a href="https://snapcraft.io/tuneseq">Snap Store</a>
   &middot;
   <a href="docs/installation.md">Installation</a>
@@ -168,6 +170,6 @@ tuneseq --quit                              # cleanly stop the background tunese
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines and [LICENSE](LICENSE) for GPL-3.0-or-later license terms.
 
-Created by George Massawe ([https://github.com/gmassawe/tunes-eq](https://github.com/gmassawe/tunes-eq)) and released under the [GNU General Public License v3.0 or later](LICENSE).
+Created by George Massawe ([tuneseq.app](https://tuneseq.app) | [github.com/gmassawe/tunes-eq](https://github.com/gmassawe/tunes-eq)) and released under the [GNU General Public License v3.0 or later](LICENSE).
 
 Third-party brand and product names belong to their respective owners and are used solely for identification; `tunesEQ` is independent and not affiliated with or endorsed by them.

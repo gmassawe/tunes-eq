@@ -15,7 +15,7 @@ description: |
 license: GPL-3.0-or-later
 source-code: https://github.com/gmassawe/tunes-eq
 issues: https://github.com/gmassawe/tunes-eq/issues
-website: https://github.com/gmassawe/tunes-eq
+website: https://tuneseq.app
 icon: resources/icons/hicolor/scalable/apps/io.github.tuneseq.svg
 grade: stable
 confinement: strict

@@ -500,6 +500,262 @@ popover.tuneseq-menu > arrow {
   background-color: @tuneseq_border;
 }
 
+/* --- Native Libadwaita Dialogs (About, Settings, Alerts) ---
+ * Bind dialog sheets, grouped rows, version pill, and accent controls directly
+ * to @tuneseq_* semantic tokens so Ubuntu's Yaru Libadwaita color provider
+ * (registered at priority 10000) cannot override Studio Midnight/Silver with
+ * warm grey sheets or orange accent pills.
+ */
+
+floating-sheet > dimming,
+bottom-sheet > dimming {
+  background-color: @tuneseq_scrim;
+}
+
+dialog-host > dialog sheet,
+dialog-host > dialog sheet.background,
+dialog-host > dialog.background sheet,
+dialog-host > dialog.alert sheet,
+floating-sheet > sheet,
+bottom-sheet > sheet,
+window.dialog-window,
+window.about {
+  background-image: none;
+  background-color: @tuneseq_dialog_bg;
+  color: @tuneseq_fg;
+  border: 1px solid @tuneseq_border_strong;
+  border-radius: 14px;
+}
+
+dialog headerbar,
+dialog toolbarview > .top-bar,
+dialog-host > dialog sheet headerbar,
+dialog-host > dialog sheet toolbarview > .top-bar,
+floating-sheet > sheet headerbar,
+bottom-sheet > sheet headerbar,
+window.dialog-window headerbar,
+window.dialog-window toolbarview > .top-bar,
+window.about headerbar,
+window.about toolbarview > .top-bar {
+  background-image: none;
+  background-color: transparent;
+  color: @tuneseq_fg;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+dialog headerbar button.close,
+dialog-host > dialog sheet headerbar button.close,
+floating-sheet > sheet headerbar button.close,
+window.dialog-window headerbar button.close,
+window.about headerbar button.close {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: @tuneseq_fg;
+}
+
+dialog headerbar button.close > image,
+dialog-host > dialog sheet headerbar button.close > image,
+floating-sheet > sheet headerbar button.close > image,
+window.dialog-window headerbar button.close > image,
+window.about headerbar button.close > image {
+  background-image: none;
+  background-color: @tuneseq_list_row_bg;
+  border: 1px solid @tuneseq_border;
+  border-radius: 999px;
+  color: @tuneseq_fg;
+}
+
+dialog headerbar button.close:hover > image,
+dialog-host > dialog sheet headerbar button.close:hover > image,
+floating-sheet > sheet headerbar button.close:hover > image,
+window.dialog-window headerbar button.close:hover > image,
+window.about headerbar button.close:hover > image {
+  background-color: @tuneseq_list_row_hover;
+  border-color: @tuneseq_border_strong;
+}
+
+dialog headerbar button.circular:not(.close),
+dialog-host > dialog sheet headerbar button.circular:not(.close),
+floating-sheet > sheet headerbar button.circular:not(.close),
+window.dialog-window headerbar button.circular:not(.close),
+window.about headerbar button.circular:not(.close) {
+  background-image: none;
+  background-color: @tuneseq_list_row_bg;
+  border: 1px solid @tuneseq_border;
+  border-radius: 999px;
+  box-shadow: none;
+  color: @tuneseq_fg;
+}
+
+dialog headerbar button.circular:not(.close):hover,
+dialog-host > dialog sheet headerbar button.circular:not(.close):hover,
+floating-sheet > sheet headerbar button.circular:not(.close):hover,
+window.dialog-window headerbar button.circular:not(.close):hover,
+window.about headerbar button.circular:not(.close):hover {
+  background-image: none;
+  background-color: @tuneseq_list_row_hover;
+  border-color: @tuneseq_border_strong;
+}
+
+dialog.about .main-page .title-1,
+window.about .main-page .title-1 {
+  color: @tuneseq_fg;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-top: 4px;
+}
+
+dialog.about .main-page > viewport > clamp > box > label:not(.title-1),
+window.about .main-page > viewport > clamp > box > label:not(.title-1) {
+  color: @tuneseq_muted;
+  font-weight: 500;
+}
+
+dialog.about .main-page button.app-version,
+dialog.about .main-page .app-version,
+window.about .main-page button.app-version,
+window.about .main-page .app-version {
+  background-image: none;
+  background-color: alpha(@tuneseq_primary, 0.16);
+  border: 1px solid alpha(@tuneseq_primary, 0.40);
+  box-shadow: none;
+  color: @tuneseq_primary_bright;
+  font-weight: 700;
+  font-size: 0.88em;
+  font-feature-settings: "tnum";
+  padding: 4px 16px;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+
+dialog.about .main-page button.app-version:hover,
+dialog.about .main-page .app-version:hover,
+window.about .main-page button.app-version:hover,
+window.about .main-page .app-version:hover {
+  background-image: none;
+  background-color: alpha(@tuneseq_primary, 0.24);
+  border-color: @tuneseq_primary;
+}
+
+dialog.about .main-page button.app-version:active,
+dialog.about .main-page .app-version:active,
+window.about .main-page button.app-version:active,
+window.about .main-page .app-version:active {
+  background-image: none;
+  background-color: alpha(@tuneseq_primary, 0.32);
+}
+
+dialog list.boxed-list,
+dialog-host > dialog list.boxed-list,
+window.dialog-window list.boxed-list,
+window.about list.boxed-list {
+  background-image: none;
+  background-color: @tuneseq_list_row_bg;
+  border: 1px solid @tuneseq_border;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+dialog list.boxed-list > row,
+dialog-host > dialog list.boxed-list > row,
+window.dialog-window list.boxed-list > row,
+window.about list.boxed-list > row {
+  background-image: none;
+  background-color: transparent;
+  color: @tuneseq_fg;
+  border-bottom: 1px solid alpha(@tuneseq_border, 0.75);
+}
+
+dialog list.boxed-list > row:last-child,
+dialog-host > dialog list.boxed-list > row:last-child,
+window.dialog-window list.boxed-list > row:last-child,
+window.about list.boxed-list > row:last-child {
+  border-bottom: none;
+}
+
+dialog list.boxed-list > row.activatable:hover,
+dialog-host > dialog list.boxed-list > row.activatable:hover,
+window.dialog-window list.boxed-list > row.activatable:hover,
+window.about list.boxed-list > row.activatable:hover {
+  background-image: none;
+  background-color: @tuneseq_list_row_hover;
+}
+
+dialog list.boxed-list > row.activatable:active,
+dialog-host > dialog list.boxed-list > row.activatable:active,
+window.dialog-window list.boxed-list > row.activatable:active,
+window.about list.boxed-list > row.activatable:active {
+  background-image: none;
+  background-color: alpha(@tuneseq_primary, 0.16);
+}
+
+dialog list.boxed-list > row:focus:focus-visible,
+dialog-host > dialog list.boxed-list > row:focus:focus-visible,
+window.dialog-window list.boxed-list > row:focus:focus-visible,
+window.about list.boxed-list > row:focus:focus-visible {
+  outline: 2px solid @tuneseq_primary_bright;
+  outline-offset: -2px;
+}
+
+dialog .dim-label,
+dialog list.boxed-list > row label.subtitle,
+dialog preferencesgroup > box > label.description,
+dialog-host > dialog .dim-label,
+dialog-host > dialog list.boxed-list > row label.subtitle,
+dialog-host > dialog preferencesgroup > box > label.description,
+window.about .dim-label {
+  color: @tuneseq_muted;
+}
+
+dialog.about .subpage > clamp > textview,
+window.about .subpage > clamp > textview {
+  background-color: @tuneseq_card_inner;
+  color: @tuneseq_fg;
+  border: 1px solid @tuneseq_border;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+dialog.about .subpage > clamp > textview > text,
+window.about .subpage > clamp > textview > text {
+  background-color: transparent;
+  color: @tuneseq_fg;
+}
+
+switch:checked {
+  background-image: none;
+  background-color: @tuneseq_primary;
+  color: @tuneseq_on_primary;
+}
+
+button.suggested-action,
+button.suggested-action:checked {
+  background-image: none;
+  background-color: @tuneseq_primary;
+  color: @tuneseq_on_primary;
+}
+
+button.suggested-action:hover {
+  background-image: none;
+  background-color: @tuneseq_primary_bright;
+}
+
+.accent,
+button.link,
+label link {
+  color: @tuneseq_primary_bright;
+}
+
+toast {
+  background-image: none;
+  background-color: @tuneseq_raised;
+  color: @tuneseq_fg;
+  border: 1px solid @tuneseq_border_strong;
+}
+
 button:focus-visible,
 scale:focus-visible,
 switch:focus-visible,
