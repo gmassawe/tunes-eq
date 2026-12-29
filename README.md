@@ -5,7 +5,7 @@
 <h1>tunesEQ</h1>
 
 <p>
-  <b>Native Linux desktop music equalizer for PipeWire built in Rust with GTK4 and Libadwaita.</b>
+  <b>Native Linux desktop music equalizer.</b>
 </p>
 
 <p>

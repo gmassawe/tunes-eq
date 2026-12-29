@@ -258,9 +258,7 @@ pub fn present_about_dialog(
         .website(REPO_URL)
         .issue_url(ISSUES_URL)
         .license_type(gtk4::License::Gpl30)
-        .comments(
-            "Native Linux PipeWire music equalizer built in Rust with GTK4 and Libadwaita. Features a 12-band graphic console, 32-band parametric mode, speaker calibration profiles, and real-time LED spectrum analysis.",
-        )
+        .comments("Native Linux PipeWire music equalizer built in Rust with GTK4 and Libadwaita.")
         .debug_info(&debug_info)
         .debug_info_filename("tuneseq-system-info.txt")
         .build();

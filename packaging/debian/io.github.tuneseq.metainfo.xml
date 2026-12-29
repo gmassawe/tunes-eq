@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>io.github.tuneseq</id>
   <name>tunesEQ</name>
-  <summary>Native Linux desktop music equalizer for PipeWire</summary>
+  <summary>Native Linux desktop music equalizer</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <launchable type="desktop-id">io.github.tuneseq.desktop</launchable>
