@@ -8,10 +8,10 @@ description: |
   with GTK4 and Libadwaita.
 
   Includes a 12-band graphic equalizer (31 Hz-16 kHz), 32 built-in presets
-  (including speaker profiles for KRK Rokit, Yamaha HS, Mackie Monitors, and
-  Bose Speakers), opt-in 32-band parametric mode, headroom estimation, optional
-  stereo peak limiter, LED spectrum analyzer, stereo PPM meters, A/B comparison,
-  device preset autoloading, and reversible PipeWire routing.
+  (including studio monitor and desktop speaker profiles), opt-in 32-band
+  parametric mode, headroom estimation, optional stereo peak limiter, LED
+  spectrum analyzer, stereo PPM meters, A/B comparison, device preset
+  autoloading, and reversible PipeWire routing.
 license: GPL-3.0-or-later
 source-code: https://github.com/gmassawe/tunes-eq
 issues: https://github.com/gmassawe/tunes-eq/issues

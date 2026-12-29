@@ -13,11 +13,11 @@
     </p>
     <p>
       Features include a 12-band graphic equalizer, 32 built-in presets
-      including measurement-grounded speaker profiles for KRK Rokit, Yamaha HS,
-      Mackie Monitors, and Bose Speakers, an opt-in 32-band parametric mode with independent L/R
-      channel EQ, combined-response headroom estimation, an optional peak limiter,
-      a live spectrum analyzer, A/B comparison, device-specific preset autoloading,
-      and reversible background audio routing.
+      including studio monitor and desktop speaker profiles, an opt-in 32-band
+      parametric mode with independent L/R channel EQ, combined-response
+      headroom estimation, an optional peak limiter, a live spectrum analyzer,
+      A/B comparison, device-specific preset autoloading, and reversible
+      background audio routing.
     </p>
   </description>
   <url type="homepage">https://github.com/gmassawe/tunes-eq</url>

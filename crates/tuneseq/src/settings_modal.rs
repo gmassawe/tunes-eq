@@ -265,6 +265,14 @@ pub fn present_about_dialog(
 
     about.add_link("GitHub Repository", REPO_URL);
     about.add_link("Report an Issue", ISSUES_URL);
+    about.add_legal_section(
+        "Third-Party Trademarks",
+        None,
+        gtk4::License::Custom,
+        Some(
+            "Third-party brand and product names belong to their respective owners and are used solely for identification. tunesEQ is independent and not affiliated with or endorsed by them.",
+        ),
+    );
 
     about.present(Some(parent));
 }

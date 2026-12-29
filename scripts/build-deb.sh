@@ -90,11 +90,11 @@ Description: Native Linux desktop music equalizer for PipeWire
  tunesEQ is a lightweight, native Linux music equalizer built in Rust with
  GTK4, Libadwaita, and a dedicated real-time PipeWire audio engine.
  .
- Includes a 12-band graphic equalizer, 32 built-in presets (including
- measurement-grounded speaker profiles for KRK Rokit, Yamaha HS, Mackie
- Monitors, and Bose Speakers), an opt-in 32-band parametric equalizer, combined-response headroom
- estimation, an optional peak limiter, live spectrum analyzer, A/B comparison,
- device-specific preset autoloading, and reversible background audio routing.
+ Includes a 12-band graphic equalizer, 32 built-in presets (including studio
+ monitor and desktop speaker profiles), an opt-in 32-band parametric equalizer,
+ combined-response headroom estimation, an optional peak limiter, live spectrum
+ analyzer, A/B comparison, device-specific preset autoloading, and reversible
+ background audio routing.
 EOF
 
 mkdir -p "$OUT_DIR"
